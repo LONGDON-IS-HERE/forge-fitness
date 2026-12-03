@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FORGE</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Header -->
+    <header class="top-header">
+      <span class="logo">FORGE</span>
+      <span class="pill-badge">YOUR FITNESS</span>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="tab-home" class="screen tab-view active">
+      <section class="hero">
+        <p class="hero-line">BUILD YOUR</p>
+        <h1 class="hero-highlight">BEST SELF.</h1>
+        <p class="hero-sub">TRAIN SMARTER. GET STRONGER. TRACK EVERYTHING.</p>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">WORKOUTS</span>
+          <strong id="workouts-value" class="stat-number">00</strong>
+          <span class="stat-period">This week</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">DISTANCE</span>
+          <strong id="distance-value" class="stat-number">0.0 km</strong>
+          <span class="stat-period">This week</span>
+        </article>
+      </section>
+
+      <section class="training-card">
+        <span class="training-eyebrow">TODAY'S TRAINING</span>
+        <h2 id="training-title" class="training-title">PUSH DAY</h2>
+        <p id="training-focus" class="training-focus">Chest · Shoulders · Triceps</p>
+        <button id="start-workout-btn" class="cta-btn" type="button">
+          START WORKOUT &rarr;
+        </button>
+      </section>
+    </main>
+
+    <!-- TRAINING SCREEN (Designated Workout Cards) -->
+    <main id="tab-training" class="screen tab-view">
+      <section class="hero">
+        <p class="hero-line">CHOOSE YOUR</p>
+        <h1 class="hero-highlight">WORKOUT.</h1>
+        <p class="hero-sub">SELECT A TARGETED SESSION TO BEGIN.</p>
+      </section>
+
+      <div id="workout-cards-grid" class="cards-list"></div>
+    </main>
+
+    <!-- WORKOUT RUNNER SCREEN (When a Workout Card is Selected) -->
+    <main id="tab-session" class="screen tab-view">
+      <section class="training-card">
+        <div class="session-header">
+          <span class="training-eyebrow">ACTIVE SESSION</span>
+          <button id="back-to-training-btn" class="link-btn" type="button">&larr; Workouts</button>
+        </div>
+        <h2 id="active-workout-title" class="training-title">ARMS</h2>
+        <p id="active-workout-focus" class="training-focus">Biceps · Triceps · Forearms</p>
+
+        <ul id="session-moves-list" class="moves-list"></ul>
+
+        <div class="input-group">
+          <label for="distance-input" class="stat-label">DISTANCE (KM — OPTIONAL)</label>
+          <input
+            id="distance-input"
+            type="number"
+            step="0.1"
+            min="0"
+            placeholder="0.0"
+          />
+        </div>
+
+        <button id="complete-workout-btn" class="cta-btn" type="button">
+          COMPLETE WORKOUT &#10003;
+        </button>
+      </section>
+    </main>
+
+    <!-- PROGRESS SCREEN -->
+    <!-- PROGRESS SCREEN -->
+    <main id="tab-progress" class="screen tab-view">
+      <section class="hero">
+        <p class="hero-line">YOUR</p>
+        <h1 class="hero-highlight">PROGRESS.</h1>
+        <p class="hero-sub">TRACK SESSIONS, DISTANCE &amp; CONSISTENCY.</p>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">TOTAL LOGGED</span>
+          <strong id="progress-total-sessions" class="stat-number">00</strong>
+          <span class="stat-period">Sessions</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">DISTANCE</span>
+          <strong id="progress-total-distance" class="stat-number">0.0 km</strong>
+          <span class="stat-period">Cumulative</span>
+        </article>
+      </section>
+
+      <div class="filter-bar" role="group" aria-label="Filter workout history">
+        <button class="filter-chip active" data-filter="all" type="button">ALL</button>
+        <button class="filter-chip" data-filter="strength" type="button">STRENGTH</button>
+        <button class="filter-chip" data-filter="cardio" type="button">DISTANCE</button>
+      </div>
+
+      <section class="training-card">
+        <span class="training-eyebrow">WORKOUT LOG</span>
+        <ul id="history-list" class="history-cards">
+          <li class="empty-msg">No workouts completed yet.</li>
+        </ul>
+      </section>
+    </main>
+
+  <!-- PROFILE SCREEN -->
+    <main id="tab-profile" class="screen tab-view">
+      <section class="hero">
+        <p class="hero-line">ATHLETE</p>
+        <h1 class="hero-highlight">PROFILE.</h1>
+        <p class="hero-sub">PERSONALIZE YOUR FORGE SETUP &amp; DATA.</p>
+      </section>
+
+      <section class="training-card">
+        <span class="training-eyebrow">ATHLETE IDENTITY</span>
+        <h2 id="profile-display-name" class="training-title">FORGE ATHLETE</h2>
+        <p id="profile-goal-summary" class="training-focus">Weekly Target: 4 workouts · 0.0 km logged</p>
+
+        <form id="profile-form" class="profile-form">
+          <div class="input-group">
+            <label for="profile-name-input" class="stat-label">DISPLAY NAME</label>
+            <input
+              id="profile-name-input"
+              type="text"
+              maxlength="32"
+              placeholder="e.g., Forge Athlete"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="profile-goal-input" class="stat-label">WEEKLY WORKOUT GOAL</label>
+            <input
+              id="profile-goal-input"
+              type="number"
+              min="1"
+              max="14"
+              step="1"
+              placeholder="4"
+            />
+          </div>
+
+          <button type="submit" class="cta-btn">SAVE PROFILE &#10003;</button>
+        </form>
+      </section>
+
+      <section class="training-card">
+        <span class="training-eyebrow">DATA &amp; STORAGE</span>
+        <h2 class="card-title">Reset Tracker Data</h2>
+        <p class="training-focus">Clears all completed workouts, logged distance, and session history.</p>
+        <button id="reset-data-btn" class="ghost-btn" type="button">RESET DATA</button>
+      </section>
+    </main>
+
+    <!-- Bottom App Navigation Bar -->
+    <nav class="bottom-nav" aria-label="App Navigation">
+      <button class="nav-item active" data-tab="home" type="button">
+        <span class="nav-icon">&#9651;</span>
+        <span>HOME</span>
+      </button>
+      <button class="nav-item" data-tab="training" type="button">
+        <span class="nav-icon">&#9670;</span>
+        <span>TRAINING</span>
+      </button>
+      <button class="nav-item" data-tab="progress" type="button">
+        <span class="nav-icon">&#8595;</span>
+        <span>PROGRESS</span>
+      </button>
+      <button class="nav-item" data-tab="profile" type="button">
+        <span class="nav-icon">&#9678;</span>
+        <span>PROFILE</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
