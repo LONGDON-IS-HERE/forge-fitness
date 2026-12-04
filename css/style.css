@@ -9,6 +9,19 @@
   --badge-bg: #11261b;
   --badge-text: #4ade80;
 }
+[data-theme="red"] {
+  --accent-lime: #ef4444;
+  --accent-lime-hover: #dc2626;
+  --badge-bg: #2a1215;
+  --badge-text: #f87171;
+}
+
+[data-theme="yellow"] {
+  --accent-lime: #facc15;
+  --accent-lime-hover: #eab308;
+  --badge-bg: #29220d;
+  --badge-text: #fde047;
+}
 
 * {
   box-sizing: border-box;
@@ -522,4 +535,69 @@ body {
   flex-direction: column;
   gap: 0.35rem;
   margin-top: 0.25rem;
+}
+.theme-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.theme-toggle-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.current-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+}
+
+.theme-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 120px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-dropdown.open {
+  display: flex;
+}
+
+.theme-dropdown button {
+  background: transparent;
+  border: none;
+  color: var(--text-white);
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.theme-dropdown button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-dropdown .swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
 }

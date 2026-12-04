@@ -282,5 +282,38 @@ resetDataBtn.addEventListener("click", () => {
   saveState();
   renderApp();
 });
+function toggleThemeMenu() {
+  const dropdown = document.getElementById('themeDropdown');
+  if (dropdown) dropdown.classList.toggle('open');
+}
+window.toggleThemeMenu = toggleThemeMenu;
 
+function setTheme(theme) {
+  if (theme === 'lime') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+  localStorage.setItem('forge-theme', theme);
+
+  const dropdown = document.getElementById('themeDropdown');
+  if (dropdown) dropdown.classList.remove('open');
+}
+window.setTheme = setTheme;
+
+document.addEventListener('click', (e) => {
+  const menu = document.querySelector('.theme-menu');
+  const dropdown = document.getElementById('themeDropdown');
+  if (menu && dropdown && !menu.contains(e.target)) {
+    dropdown.classList.remove('open');
+  }
+});
+
+// Load saved theme when the app opens
+const savedTheme = localStorage.getItem('forge-theme');
+if (savedTheme) {
+  setTheme(savedTheme);
+}
+
+renderApp();
 renderApp();

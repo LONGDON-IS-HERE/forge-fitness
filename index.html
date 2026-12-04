@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FORGE</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
 </head>
 <body>
   <div class="app-shell">
@@ -12,8 +14,23 @@
     <header class="top-header">
       <span class="logo">FORGE</span>
       <span class="pill-badge">YOUR FITNESS</span>
+<div class="theme-menu">
+  <button type="button" class="theme-toggle-btn" onclick="toggleThemeMenu()" aria-label="Theme menu">
+    <span class="current-dot"></span>
+  </button>
+  <div class="theme-dropdown" id="themeDropdown">
+    <button type="button" onclick="setTheme('lime')">
+      <span class="swatch" style="background: #9ae62e;"></span> Lime
+    </button>
+    <button type="button" onclick="setTheme('red')">
+      <span class="swatch" style="background: #ef4444;"></span> Red
+    </button>
+    <button type="button" onclick="setTheme('yellow')">
+      <span class="swatch" style="background: #facc15;"></span> Yellow
+    </button>
+  </div>
+</div>
     </header>
-
     <!-- HOME SCREEN -->
     <main id="tab-home" class="screen tab-view active">
       <section class="hero">
